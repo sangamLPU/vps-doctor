@@ -1,4 +1,4 @@
-# Node Triage demonstration artifacts
+# VPS Doctor demonstration artifacts
 
 The checked-in scenario reports remain deterministic synthetic fixtures in
 [`examples/demos/`](../../examples/demos/). They are useful for reviewing format and wording,
@@ -16,19 +16,19 @@ locally before sharing:
 
 ```bash
 umask 077
-node-triage troubleshoot --profile hosting --output "$HOME/node-triage-real-vps-baseline.md"
+vps-doctor troubleshoot --profile hosting --output "$HOME/vps-doctor-real-vps-baseline.md"
 ```
 
 The interactive flow can collect safe general evidence without a named service. Do not add
 `sudo`, a public-network probe, or a guessed service name. If you are not assessing web-related
-symptoms, use `node-triage diagnose`. Reports stay on the host where they are generated.
+symptoms, use `vps-doctor diagnose`. Reports stay on the host where they are generated.
 
 ## Optional controlled systemd failure harness
 
 [`run_controlled_systemd_failure.sh`](run_controlled_systemd_failure.sh) is a reproducible
 laboratory procedure, not an executed demonstration. It creates one uniquely named temporary
 systemd unit under `/run`, runs an invalid argument against Python's built-in HTTP server bound
-only to loopback, collects ground truth and two private Node Triage reports, and removes only
+only to loopback, collects ground truth and two private VPS Doctor reports, and removes only
 that generated unit during cleanup.
 
 Run it only in a dedicated disposable Linux VM that you can reset. The script requires a
@@ -49,7 +49,7 @@ systemctl is-system-running
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-NODE_TRIAGE_ALLOW_SYSTEMD_DEMO=YES bash docs/demo/run_controlled_systemd_failure.sh
+VPS_DOCTOR_ALLOW_SYSTEMD_DEMO=YES bash docs/demo/run_controlled_systemd_failure.sh
 ```
 
 The script stops unless you type the full disposable-VM confirmation. Its only report output

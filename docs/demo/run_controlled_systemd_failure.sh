@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 readonly REQUIRED_CONFIRMATION='I CONFIRM THIS IS A DISPOSABLE LINUX VM'
 readonly RUN_ID="$(/usr/bin/python3 -c 'import secrets; print(secrets.token_hex(6))')"
-readonly UNIT="node-triage-demo-${RUN_ID}.service"
+readonly UNIT="vps-doctor-demo-${RUN_ID}.service"
 readonly PORT="$(/usr/bin/python3 - <<'PY'
 import secrets
 import socket
@@ -23,7 +23,7 @@ else:
 PY
 )"
 readonly UNIT_FILE="/run/systemd/system/${UNIT}"
-readonly REPORT_DIR="${HOME}/node-triage-demo-${RUN_ID}"
+readonly REPORT_DIR="${HOME}/vps-doctor-demo-${RUN_ID}"
 readonly JSON_REPORT="${REPORT_DIR}/incident.json"
 readonly MARKDOWN_REPORT="${REPORT_DIR}/incident.md"
 unit_file_created=0
@@ -49,8 +49,8 @@ fail() {
 }
 
 [[ "${EUID}" -ne 0 ]] || fail "run as an ordinary user, not root."
-[[ "${NODE_TRIAGE_ALLOW_SYSTEMD_DEMO:-}" == YES ]] || fail \
-    "first set NODE_TRIAGE_ALLOW_SYSTEMD_DEMO=YES in this disposable VM."
+[[ "${VPS_DOCTOR_ALLOW_SYSTEMD_DEMO:-}" == YES ]] || fail \
+    "first set VPS_DOCTOR_ALLOW_SYSTEMD_DEMO=YES in this disposable VM."
 [[ -r /proc/1/comm ]] || fail "cannot verify the init process."
 [[ "$(cat /proc/1/comm)" == systemd ]] || fail "systemd is not PID 1."
 command -v sudo >/dev/null || fail "sudo is required for the isolated temporary unit."
@@ -59,7 +59,7 @@ command -v journalctl >/dev/null || fail "journalctl is unavailable."
 command -v ss >/dev/null || fail "ss is unavailable (install iproute2 in the disposable VM)."
 command -v grep >/dev/null || fail "grep is unavailable."
 command -v tail >/dev/null || fail "tail is unavailable."
-command -v node-triage >/dev/null || fail "install this project in an isolated venv first."
+command -v vps-doctor >/dev/null || fail "install this project in an isolated venv first."
 [[ -x /usr/bin/python3 ]] || fail "/usr/bin/python3 is unavailable."
 [[ -d /run/systemd/system ]] || fail "the systemd runtime unit directory is unavailable."
 [[ ! -e "$UNIT_FILE" ]] || fail "generated unit path unexpectedly already exists."
@@ -81,12 +81,12 @@ mkdir -m 700 -- "$REPORT_DIR"
 unit_file_created=1
 sudo tee "$UNIT_FILE" >/dev/null <<UNIT
 [Unit]
-Description=Node Triage disposable failing loopback web demo ${RUN_ID}
+Description=VPS Doctor disposable failing loopback web demo ${RUN_ID}
 
 [Service]
 Type=simple
 User=nobody
-ExecStart=/usr/bin/python3 -m http.server ${PORT} --bind 127.0.0.1 --node-triage-invalid-option
+ExecStart=/usr/bin/python3 -m http.server ${PORT} --bind 127.0.0.1 --vps-doctor-invalid-option
 Restart=no
 TimeoutStartSec=10s
 UNIT
@@ -115,17 +115,17 @@ grep -qx 'ExecMainStatus=2' <<<"$systemd_ground_truth" || \
 printf '\nBounded service journal (last 10 lines):\n'
 journal_output="$(sudo journalctl --unit="$UNIT" --since=-5min --no-pager --lines=20 --output=short-iso)"
 printf '%s\n' "$journal_output" | tail -n 10
-grep -Fq -- 'unrecognized arguments: --node-triage-invalid-option' <<<"$journal_output" || \
+grep -Fq -- 'unrecognized arguments: --vps-doctor-invalid-option' <<<"$journal_output" || \
     fail "journal evidence did not confirm the harness's expected invalid-argument failure."
 printf '\nLoopback listener state for port %s (expected empty):\n' "$PORT"
 ss -H -ltn "sport = :${PORT}" || true
 
 printf '\nCollecting reports as the ordinary user; raw logs are not written into them.\n'
-node-triage troubleshoot --scenario website-unavailable --service "$UNIT" \
+vps-doctor troubleshoot --scenario website-unavailable --service "$UNIT" \
     --port "$PORT" --since 5m --description \
     'Controlled disposable-VM demonstration: local web service failed to start.' \
     --format json --output "$JSON_REPORT"
-node-triage troubleshoot --scenario website-unavailable --service "$UNIT" \
+vps-doctor troubleshoot --scenario website-unavailable --service "$UNIT" \
     --port "$PORT" --since 5m --description \
     'Controlled disposable-VM demonstration: local web service failed to start.' \
     --format markdown --output "$MARKDOWN_REPORT"

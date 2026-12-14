@@ -7,13 +7,13 @@ import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from node_triage.models import (
+from vps_doctor.models import (
     IncidentAnalysis,
     IncidentEvent,
     IncidentEventType,
     IncidentHypothesis,
 )
-from node_triage.runner import CommandResult, CommandRunner, safe_systemd_unit
+from vps_doctor.runner import CommandResult, CommandRunner, safe_systemd_unit
 
 MAX_JOURNAL_RECORDS = 100
 MAX_MESSAGE_LENGTH = 8192

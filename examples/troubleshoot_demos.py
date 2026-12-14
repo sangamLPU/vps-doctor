@@ -9,8 +9,8 @@ from pathlib import Path
 from secrets import token_hex
 from threading import Thread
 
-from node_triage import __version__
-from node_triage.models import (
+from vps_doctor import __version__
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     EvidenceCertainty,
@@ -22,9 +22,9 @@ from node_triage.models import (
     TroubleshootScenario,
     TroubleshootTimelineEvent,
 )
-from node_triage.privacy import sanitize_troubleshoot_report
-from node_triage.reports import write_exclusive
-from node_triage.troubleshoot import build_troubleshoot_report, render_troubleshoot_markdown
+from vps_doctor.privacy import sanitize_troubleshoot_report
+from vps_doctor.reports import write_exclusive
+from vps_doctor.troubleshoot import build_troubleshoot_report, render_troubleshoot_markdown
 
 DEMO_TIME = datetime(2026, 10, 11, 12, 0, tzinfo=UTC)
 
@@ -393,8 +393,8 @@ def run_live_website_demo() -> TroubleshootReport:
             return
 
     server = HTTPServer(("127.0.0.1", 0), BrokenDemoHandler)
-    server_thread = Thread(target=server.serve_forever, name="node-triage-demo", daemon=True)
-    demo_unit = f"node-triage-demo-{token_hex(4)}"
+    server_thread = Thread(target=server.serve_forever, name="vps-doctor-demo", daemon=True)
+    demo_unit = f"vps-doctor-demo-{token_hex(4)}"
     server_thread.start()
     try:
         return build_troubleshoot_report(

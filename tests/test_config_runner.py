@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from node_triage.config import Thresholds, load_thresholds
-from node_triage.runner import CommandResult, CommandRunner, _journal_since, safe_hostname
+from vps_doctor.config import Thresholds, load_thresholds
+from vps_doctor.runner import CommandResult, CommandRunner, _journal_since, safe_hostname
 
 
 def test_valid_config_loads_only_threshold_section(tmp_path: Path) -> None:
@@ -68,7 +68,7 @@ def test_running_systemd_service_discovery_uses_bounded_read_only_arguments(
 
 
 def test_systemd_unit_name_is_validated_before_execution(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     called = False
 
@@ -86,7 +86,7 @@ def test_systemd_unit_name_is_validated_before_execution(monkeypatch: pytest.Mon
 def test_ssh_effective_configuration_uses_validated_context(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "/usr/sbin/sshd"))
     captured: dict[str, object] = {}
@@ -142,7 +142,7 @@ def test_journal_window_is_bounded_and_custom_unit_cannot_be_an_option() -> None
 def test_kernel_journal_command_uses_structured_transport_match(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     captured: dict[str, object] = {}
 
@@ -160,7 +160,7 @@ def test_kernel_journal_command_uses_structured_transport_match(
 
 
 def test_runner_searches_only_trusted_linux_directories(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     seen: dict[str, str | None] = {}
     monkeypatch.setattr(runner_module.sys, "platform", "linux")
@@ -196,7 +196,7 @@ def test_runner_rejects_unusable_bounds() -> None:
 def test_runner_sanitizes_execution_errors_and_validates_apache_command(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     runner = CommandRunner()
     with pytest.raises(ValueError, match="Apache validator"):
@@ -223,7 +223,7 @@ def test_journal_window_uses_minute_hour_and_second_units() -> None:
 
 
 def test_runner_calls_without_shell(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "C:/systemctl"))
     captured: dict[str, object] = {}
@@ -255,7 +255,7 @@ def test_runner_calls_without_shell(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_runner_caps_captured_stdout(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "C:/tool"))
 
@@ -291,7 +291,7 @@ def test_runner_handles_missing_executable(monkeypatch: pytest.MonkeyPatch) -> N
 def test_runner_reports_permission_denial_without_raw_os_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "C:/tool"))
 
@@ -306,7 +306,7 @@ def test_runner_reports_permission_denial_without_raw_os_error(
 
 
 def test_runner_terminates_a_command_at_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "C:/tool"))
 
@@ -339,7 +339,7 @@ def test_runner_terminates_a_command_at_timeout(monkeypatch: pytest.MonkeyPatch)
 
 
 def test_runner_returns_if_process_cleanup_also_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
-    import node_triage.runner as runner_module
+    import vps_doctor.runner as runner_module
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: "C:/tool"))
     monkeypatch.setattr(runner_module.os, "killpg", lambda *_: None, raising=False)

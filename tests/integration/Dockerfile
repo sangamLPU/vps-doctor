@@ -7,14 +7,14 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv python3-pip ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && python3 -m venv /opt/node-triage-venv
+    && python3 -m venv /opt/vps-doctor-venv
 
 COPY . /app
-RUN /opt/node-triage-venv/bin/python -m pip install --no-cache-dir '.[dev]' \
+RUN /opt/vps-doctor-venv/bin/python -m pip install --no-cache-dir '.[dev]' \
     && useradd --create-home --uid 10001 doctor
 
-ENV PATH="/opt/node-triage-venv/bin:${PATH}"
-ENV NODE_TRIAGE_INTEGRATION=1
+ENV PATH="/opt/vps-doctor-venv/bin:${PATH}"
+ENV VPS_DOCTOR_INTEGRATION=1
 USER doctor
 
 CMD ["python", "-m", "pytest", "-m", "integration", "-q"]

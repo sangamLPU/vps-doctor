@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from node_triage.checks import services as services_module
-from node_triage.checks.services import collect_services
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.reports import build_report, render_markdown
-from node_triage.runner import CommandResult
+from vps_doctor.checks import services as services_module
+from vps_doctor.checks.services import collect_services
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.reports import build_report, render_markdown
+from vps_doctor.runner import CommandResult
 
 
 def _unit(load: str, active: str = "inactive", *, unit_id: str = "") -> CommandResult:
@@ -102,7 +102,7 @@ def test_systemd_unavailable_is_unknown_not_no_services(monkeypatch) -> None:
 
 
 def test_permission_denied_systemctl_result_is_reported_as_restricted(monkeypatch) -> None:
-    from node_triage.checks.services import _unit_state
+    from vps_doctor.checks.services import _unit_state
 
     denied = CommandResult(available=True, returncode=126, error="permission_denied")
     state, properties = _unit_state(denied)

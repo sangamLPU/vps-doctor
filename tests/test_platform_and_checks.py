@@ -3,13 +3,13 @@ from types import SimpleNamespace
 
 import psutil
 
-from node_triage.checks import network as network_module
-from node_triage.checks import services as services_module
-from node_triage.checks import storage as storage_module
-from node_triage.checks import system as system_module
-from node_triage.models import CheckStatus
-from node_triage.platform import is_supported_distribution, linux_distribution
-from node_triage.runner import CommandResult
+from vps_doctor.checks import network as network_module
+from vps_doctor.checks import services as services_module
+from vps_doctor.checks import storage as storage_module
+from vps_doctor.checks import system as system_module
+from vps_doctor.models import CheckStatus
+from vps_doctor.platform import is_supported_distribution, linux_distribution
+from vps_doctor.runner import CommandResult
 
 
 def test_unsupported_platform_is_explicitly_skipped(monkeypatch) -> None:
@@ -31,7 +31,7 @@ def test_only_initial_ubuntu_debian_version_targets_are_supported() -> None:
 
 
 def test_os_release_metadata_is_sanitized_and_read_failures_are_unknown(monkeypatch) -> None:
-    import node_triage.platform as platform_module
+    import vps_doctor.platform as platform_module
 
     monkeypatch.setattr(platform_module.sys, "platform", "linux")
     monkeypatch.setattr(

@@ -1,4 +1,4 @@
-from node_triage.cli import app
+from vps_doctor.cli import app
 
 if __name__ == "__main__":
     app()

@@ -29,7 +29,7 @@ class Thresholds(BaseModel):
 
 
 def default_config_path() -> Path:
-    return Path.home() / ".config" / "node-triage" / "config.toml"
+    return Path.home() / ".config" / "vps-doctor" / "config.toml"
 
 
 def load_thresholds(path: Path | None = None) -> Thresholds:

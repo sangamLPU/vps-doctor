@@ -29,7 +29,7 @@ flowchart LR
 ## Modules
 
 ```text
-src/node_triage/
+src/vps_doctor/
   checks/                 focused system, storage, network, service, security and web checks
   cli.py                  Typer commands and Rich output
   config.py               validated local thresholds

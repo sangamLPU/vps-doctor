@@ -11,7 +11,7 @@ Do not use the `--live-local` demo on a production host; that demo intentionally
 - Confirm you are connected to the VPS you own and that your plan permits local diagnostic commands.
 - Choose a quiet period and keep your normal SSH session open. Do not run the tool with `sudo` or as `root`.
 - Use a trusted copy of the reviewed source checkout. Put it in a new directory under your home directory; do not copy it over an existing application directory.
-- Do not run service stop/restart commands, `apt update`/`upgrade`, firewall or SSH changes, `dd`, recursive disk scans, or any `NODE_TRIAGE_INTEGRATION=1` command during this live check.
+- Do not run service stop/restart commands, `apt update`/`upgrade`, firewall or SSH changes, `dd`, recursive disk scans, or any `VPS_DOCTOR_INTEGRATION=1` command during this live check.
 - If a step asks for a system package installation or elevated privilege, stop and ask before changing the server.
 
 ## 1. Check the environment
@@ -30,15 +30,15 @@ If Python is older than 3.11, the virtual-environment module is unavailable, or 
 
 ## 2. Prepare an isolated environment
 
-Transfer or check out the reviewed source into a new path such as `$HOME/node-triage-review`. Then, from that project directory:
+Transfer or check out the reviewed source into a new path such as `$HOME/vps-doctor-review`. Then, from that project directory:
 
 ```bash
 umask 077
-python3 -m venv "$HOME/.venvs/node-triage-review"
-. "$HOME/.venvs/node-triage-review/bin/activate"
+python3 -m venv "$HOME/.venvs/vps-doctor-review"
+. "$HOME/.venvs/vps-doctor-review/bin/activate"
 python -m pip install .
-node-triage version
-node-triage --help
+vps-doctor version
+vps-doctor --help
 ```
 
 This installs Python dependencies into the dedicated virtual environment and may download them from the configured Python package index. It does not install operating-system packages or a background service. If the venv creation or dependency installation fails, stop and record the error; do not retry with `sudo` or system-site-package options.
@@ -50,13 +50,13 @@ If either example directory already exists, choose a new review-specific name ra
 Start with one full diagnostic snapshot, then inspect individual areas only if you need to understand a result:
 
 ```bash
-node-triage diagnose --profile hosting
-node-triage system
-node-triage storage
-node-triage network
-node-triage services
-node-triage security
-node-triage web
+vps-doctor diagnose --profile hosting
+vps-doctor system
+vps-doctor storage
+vps-doctor network
+vps-doctor services
+vps-doctor security
+vps-doctor web
 ```
 
 These commands inspect local counters and configuration and query selected systemd state. They do not require root. Configuration validators do **not** run by default. A skipped or unknown check is an availability limitation; do not use elevated privileges just to make it pass. `security` uses effective SSH defaults and limited UFW status; it is not a security certification.
@@ -64,14 +64,14 @@ These commands inspect local counters and configuration and query selected syste
 To inspect one application port on this VPS without contacting an external system, add an explicitly selected local listener check:
 
 ```bash
-node-triage network --listen-port 3000
+vps-doctor network --listen-port 3000
 ```
 
 If you have a specific service failure and want available journal metadata, optionally run a bounded incident report for that unit:
 
 ```bash
-node-triage incident --service nginx --since 2h --format markdown \
-  --output "$HOME/node-triage-incident.md"
+vps-doctor incident --service nginx --since 2h --format markdown \
+  --output "$HOME/vps-doctor-incident.md"
 ```
 
 Use a service unit that actually exists on the VPS. Journal access may be denied to a normal account; that should remain an incomplete result. Raw log messages are discarded. Do not run configuration validators or `--full` as part of the first live smoke test.
@@ -79,9 +79,9 @@ Use a service unit that actually exists on the VPS. Journal access may be denied
 The v0.3 focused workflows can be checked with known service/port values. Use a unit and port that actually match your application. These scenarios are read-only; the optional `--probe-http` sends a single HTTP `HEAD /` to `127.0.0.1` and does not read a response body or test public access:
 
 ```bash
-node-triage troubleshoot --scenario storage --profile hosting
-node-triage troubleshoot --scenario service-crash --service nginx --since 30m --profile hosting
-node-triage troubleshoot --scenario website-unavailable --service nginx --port 80 --probe-http --profile hosting
+vps-doctor troubleshoot --scenario storage --profile hosting
+vps-doctor troubleshoot --scenario service-crash --service nginx --since 30m --profile hosting
+vps-doctor troubleshoot --scenario website-unavailable --service nginx --port 80 --probe-http --profile hosting
 ```
 
 If you do not know the service unit or expected port, do not guess; omit the focused check and record that the value is unknown. Custom service names may be redacted in an exported report. Journal access may remain incomplete for an ordinary account.
@@ -93,12 +93,12 @@ For this first production-host smoke test, do not use `--full`: it runs an APT s
 Choose filenames that do not already exist. The report command refuses to overwrite files and requests owner-only file permissions on POSIX systems:
 
 ```bash
-node-triage report --format markdown --profile hosting \
-  --output "$HOME/node-triage-review.md"
-node-triage report --format json --profile hosting \
-  --output "$HOME/node-triage-review.json"
-stat -c '%a %n' "$HOME/node-triage-review.md" "$HOME/node-triage-review.json"
-less "$HOME/node-triage-review.md"
+vps-doctor report --format markdown --profile hosting \
+  --output "$HOME/vps-doctor-review.md"
+vps-doctor report --format json --profile hosting \
+  --output "$HOME/vps-doctor-review.json"
+stat -c '%a %n' "$HOME/vps-doctor-review.md" "$HOME/vps-doctor-review.json"
+less "$HOME/vps-doctor-review.md"
 ```
 
 Check that each report says **independent and unofficial**, lists the checks that actually ran, and contains no hostnames, IP addresses, usernames, filesystem paths, raw logs, credentials or unexpected private details. General reports use schema 2.0; focused scenario reports use schema 1.0. The tool uses metric allowlists and common-pattern text redaction, including known token patterns and PEM private-key blocks, but this is not a universal secret scanner. Review the complete files before sharing them with anyone. Do not attach raw command output or config/log files.

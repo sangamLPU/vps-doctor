@@ -30,7 +30,7 @@ jobs:
       - name: Check formatting
         run: python -m ruff format --check .
       - name: Type check
-        run: python -m mypy src/node_triage
+        run: python -m mypy src/vps_doctor
 
   linux-integration:
     runs-on: ubuntu-latest
@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build disposable Linux integration image
-        run: docker build --build-arg BASE_IMAGE=${{ matrix.image }} -f tests/integration/Dockerfile -t node-triage-integration:${{ strategy.job-index }} .
+        run: docker build --build-arg BASE_IMAGE=${{ matrix.image }} -f tests/integration/Dockerfile -t vps-doctor-integration:${{ strategy.job-index }} .
       - name: Run Linux integration checks as an unprivileged user
-        run: docker run --rm node-triage-integration:${{ strategy.job-index }}
+        run: docker run --rm vps-doctor-integration:${{ strategy.job-index }}
 

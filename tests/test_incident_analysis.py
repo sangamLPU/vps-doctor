@@ -5,9 +5,9 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from node_triage.incident_analysis import analyze_incident, parse_time_window
-from node_triage.models import IncidentEventType
-from node_triage.runner import CommandResult
+from vps_doctor.incident_analysis import analyze_incident, parse_time_window
+from vps_doctor.models import IncidentEventType
+from vps_doctor.runner import CommandResult
 
 
 def _journal_record(at: datetime, message: str, **fields: str) -> str:

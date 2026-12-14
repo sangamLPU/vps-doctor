@@ -94,7 +94,7 @@ class TroubleshootConclusion(BaseModel):
 class TroubleshootReport(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    product: str = "Node Triage"
+    product: str = "VPS Doctor"
     version: str
     schema_version: str = "1.0"
     timestamp_utc: datetime = Field(default_factory=lambda: datetime.now(UTC))
@@ -216,7 +216,7 @@ class SupportHandoff(BaseModel):
 class DiagnosticReport(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    product: str = "Node Triage"
+    product: str = "VPS Doctor"
     version: str
     schema_version: str = "2.0"
     timestamp_utc: datetime = Field(default_factory=lambda: datetime.now(UTC))

@@ -1,6 +1,6 @@
 from examples.synthetic_demos import build_demo_report
-from node_triage.models import IncidentEventType
-from node_triage.reports import render_markdown
+from vps_doctor.models import IncidentEventType
+from vps_doctor.reports import render_markdown
 
 
 def test_website_unavailable_demo_shows_service_and_listener_evidence() -> None:

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.runner import CommandRunner
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.runner import CommandRunner
 
 SSHContext = tuple[str, str, str, str, int]
 SSH_INDICATORS = {"permitrootlogin", "passwordauthentication", "pubkeyauthentication"}

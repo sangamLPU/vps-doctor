@@ -8,13 +8,13 @@ import platform
 import sys
 from datetime import UTC, datetime
 
-from node_triage import __version__
-from node_triage.checks.network import collect_listeners
-from node_triage.checks.services import PRESENT_STATES, UNCERTAIN_STATES, _unit_state
-from node_triage.checks.storage import collect_storage
-from node_triage.checks.system import collect_system
-from node_triage.incident_analysis import analyze_incident
-from node_triage.models import (
+from vps_doctor import __version__
+from vps_doctor.checks.network import collect_listeners
+from vps_doctor.checks.services import PRESENT_STATES, UNCERTAIN_STATES, _unit_state
+from vps_doctor.checks.storage import collect_storage
+from vps_doctor.checks.system import collect_system
+from vps_doctor.incident_analysis import analyze_incident
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     EvidenceCertainty,
@@ -26,12 +26,12 @@ from node_triage.models import (
     TroubleshootScenario,
     TroubleshootTimelineEvent,
 )
-from node_triage.platform import linux_distribution
-from node_triage.privacy import (
+from vps_doctor.platform import linux_distribution
+from vps_doctor.privacy import (
     sanitize_incident_information,
     sanitize_troubleshoot_report,
 )
-from node_triage.runner import (
+from vps_doctor.runner import (
     CommandResult,
     CommandRunner,
     find_executable,
@@ -413,7 +413,7 @@ def build_troubleshoot_report(
 def render_troubleshoot_markdown(report: TroubleshootReport) -> str:
     """Render the same sanitized model used by the JSON report."""
     lines = [
-        "# Node Triage incident handoff",
+        "# VPS Doctor incident handoff",
         "",
         "> Independent and unofficial. Diagnostic evidence is not a root-cause or provider-responsibility decision.",
         "> Review and redact this report before sharing it.",

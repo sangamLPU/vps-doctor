@@ -18,7 +18,7 @@ sudo apt install python3-venv python3-pip
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-node-triage --help
+vps-doctor --help
 ```
 
 For development and tests:
@@ -34,10 +34,10 @@ Use your distribution's package-manager instructions if `python3-venv` is not av
 Deactivate and remove the virtual environment or uninstall the package from that environment:
 
 ```bash
-python -m pip uninstall node-triage
+python -m pip uninstall vps-doctor
 ```
 
-The application does not install a daemon, create a background service, or write a configuration file. It reads optional thresholds from `~/.config/node-triage/config.toml` if present.
+The application does not install a daemon, create a background service, or write a configuration file. It reads optional thresholds from `~/.config/vps-doctor/config.toml` if present.
 
 ## Source verification
 

@@ -101,7 +101,9 @@ class CommandRunner:
             except OSError:
                 return
 
-        reader = threading.Thread(target=drain_stdout, name="node-triage-command-output", daemon=True)
+        reader = threading.Thread(
+            target=drain_stdout, name="vps-doctor-command-output", daemon=True
+        )
         reader.start()
         effective_timeout = min(max(timeout, 0.1), self.timeout_seconds)
         started = time.monotonic()

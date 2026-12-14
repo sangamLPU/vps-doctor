@@ -7,15 +7,15 @@ from types import SimpleNamespace
 
 import psutil
 
-from node_triage.checks import network as network_module
-from node_triage.checks import security as security_module
-from node_triage.checks import storage as storage_module
-from node_triage.checks import system as system_module
-from node_triage.checks import web as web_module
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.reports import build_report
-from node_triage.rules import analyze
-from node_triage.runner import CommandResult
+from vps_doctor.checks import network as network_module
+from vps_doctor.checks import security as security_module
+from vps_doctor.checks import storage as storage_module
+from vps_doctor.checks import system as system_module
+from vps_doctor.checks import web as web_module
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.reports import build_report
+from vps_doctor.rules import analyze
+from vps_doctor.runner import CommandResult
 
 
 class FakeLinuxPath:

@@ -5,7 +5,7 @@ import stat
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from node_triage.models import (
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     Finding,
@@ -17,8 +17,8 @@ from node_triage.models import (
     ProblemCategory,
     Severity,
 )
-from node_triage.privacy import sanitize_checks, sanitize_findings, sanitize_ticket_reference
-from node_triage.reports import (
+from vps_doctor.privacy import sanitize_checks, sanitize_findings, sanitize_ticket_reference
+from vps_doctor.reports import (
     build_report,
     render_markdown,
     write_exclusive,
@@ -115,7 +115,7 @@ def test_partial_report_lists_only_coverage_that_was_run() -> None:
 
 
 def test_report_text_redacts_common_identity_paths_and_credentials(monkeypatch) -> None:
-    import node_triage.reports as reports_module
+    import vps_doctor.reports as reports_module
 
     monkeypatch.setattr(reports_module, "linux_distribution", lambda: "vps-customer.example")
     secret_values = (
@@ -361,7 +361,7 @@ def test_report_redacts_unlabelled_tokens_and_private_key_blocks() -> None:
 
 
 def test_report_file_is_exclusive_and_private_on_posix(tmp_path: Path, monkeypatch) -> None:
-    import node_triage.reports as reports_module
+    import vps_doctor.reports as reports_module
 
     destination = tmp_path / "support-report.md"
     real_open = reports_module.os.open

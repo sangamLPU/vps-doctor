@@ -2,7 +2,7 @@
 
 ## Compatibility status
 
-Node Triage targets Ubuntu and Debian with Python 3.11 or later. Linux-specific checks depend on the host's kernel, filesystem, utilities, and permissions. The CI configuration covers Ubuntu 24.04, Debian 12, and Debian 13. See [Testing](TESTING.md) for the scope of the checks.
+VPS Doctor targets Ubuntu and Debian with Python 3.11 or later. Linux-specific checks depend on the host's kernel, filesystem, utilities, and permissions. The CI configuration covers Ubuntu 24.04, Debian 12, and Debian 13. See [Testing](TESTING.md) for the scope of the checks.
 
 ## Functional limits in 0.3.0
 

@@ -14,12 +14,12 @@ import pytest
 
 @pytest.mark.integration
 @pytest.mark.skipif(
-    os.environ.get("NODE_TRIAGE_INTEGRATION") != "1" or not sys.platform.startswith("linux"),
+    os.environ.get("VPS_DOCTOR_INTEGRATION") != "1" or not sys.platform.startswith("linux"),
     reason="Enable only inside a disposable Linux container/VM.",
 )
 def test_installed_cli_emits_json_report() -> None:
     completed = subprocess.run(
-        [sys.executable, "-m", "node_triage", "diagnose", "--json"],
+        [sys.executable, "-m", "vps_doctor", "diagnose", "--json"],
         check=True,
         capture_output=True,
         text=True,
@@ -27,20 +27,20 @@ def test_installed_cli_emits_json_report() -> None:
         shell=False,
     )
     result = json.loads(completed.stdout)
-    assert result["product"] == "Node Triage"
+    assert result["product"] == "VPS Doctor"
     assert result["checks"]
     assert result["timestamp_utc"].endswith("Z")
 
 
 @pytest.mark.integration
 @pytest.mark.skipif(
-    os.environ.get("NODE_TRIAGE_INTEGRATION") != "1" or not sys.platform.startswith("linux"),
+    os.environ.get("VPS_DOCTOR_INTEGRATION") != "1" or not sys.platform.startswith("linux"),
     reason="Enable only inside a disposable Linux container/VM.",
 )
 def test_command_timeout_terminates_its_linux_process_group(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from node_triage.runner import CommandRunner
+    from vps_doctor.runner import CommandRunner
 
     monkeypatch.setattr(CommandRunner, "_path", staticmethod(lambda _: sys.executable))
     script = (

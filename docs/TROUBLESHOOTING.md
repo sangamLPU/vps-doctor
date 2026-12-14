@@ -2,7 +2,7 @@
 
 ## The command is not found
 
-Activate the virtual environment used to install Node Triage, then check `python -m pip show node-triage`. Reinstall with `python -m pip install .` from the project checkout if needed.
+Activate the virtual environment used to install VPS Doctor, then check `python -m pip show vps-doctor`. Reinstall with `python -m pip install .` from the project checkout if needed.
 
 ## A check says skipped or unknown
 

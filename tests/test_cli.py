@@ -3,9 +3,9 @@ from datetime import UTC, datetime
 import pytest
 from typer.testing import CliRunner
 
-import node_triage.cli as cli_module
-from node_triage.cli import app
-from node_triage.models import (
+import vps_doctor.cli as cli_module
+from vps_doctor.cli import app
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     DiagnosticReport,
@@ -27,7 +27,7 @@ def test_help_exposes_only_working_commands() -> None:
 def test_version_command_is_independent() -> None:
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
-    assert "Node Triage 0.3.0" in result.stdout
+    assert "VPS Doctor 0.3.0" in result.stdout
     assert "unofficial" in result.stdout
 
 
@@ -390,7 +390,7 @@ def test_report_supports_markdown_and_hides_output_os_errors(monkeypatch, tmp_pa
     monkeypatch.setattr(cli_module, "_all_checks", lambda **_: [])
     markdown = runner.invoke(app, ["report", "--format", "markdown"])
     assert markdown.exit_code == 0
-    assert markdown.stdout.startswith("# Node Triage support report")
+    assert markdown.stdout.startswith("# VPS Doctor support report")
     assert "## Support handoff" in markdown.stdout
 
     monkeypatch.setattr(

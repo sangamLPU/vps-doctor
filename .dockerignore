@@ -59,8 +59,8 @@ id_*
 *.orig
 *.rej
 support-report*
-node-triage-report*
-node-triage-review*
+vps-doctor-report*
+vps-doctor-review*
 diagnostic-report*
 report*.json
 report*.md

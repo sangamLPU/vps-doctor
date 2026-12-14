@@ -8,7 +8,7 @@ import re
 from datetime import UTC, datetime
 from typing import Any
 
-from node_triage.models import (
+from vps_doctor.models import (
     DiagnosticCheck,
     Finding,
     IncidentAnalysis,

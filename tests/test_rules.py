@@ -1,7 +1,7 @@
-from node_triage.config import Thresholds
-from node_triage.models import CheckStatus, DiagnosticCheck, Severity
-from node_triage.reports import build_report
-from node_triage.rules import analyze
+from vps_doctor.config import Thresholds
+from vps_doctor.models import CheckStatus, DiagnosticCheck, Severity
+from vps_doctor.reports import build_report
+from vps_doctor.rules import analyze
 
 
 def check(check_id: str, metrics: dict[str, object]) -> DiagnosticCheck:

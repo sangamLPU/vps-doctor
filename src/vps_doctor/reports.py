@@ -6,9 +6,9 @@ import contextlib
 import os
 from pathlib import Path
 
-from node_triage import __version__
-from node_triage.config import Thresholds
-from node_triage.models import (
+from vps_doctor import __version__
+from vps_doctor.config import Thresholds
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     DiagnosticReport,
@@ -17,8 +17,8 @@ from node_triage.models import (
     SupportHandoff,
     SupportSummary,
 )
-from node_triage.platform import linux_distribution
-from node_triage.privacy import (
+from vps_doctor.platform import linux_distribution
+from vps_doctor.privacy import (
     sanitize_checks,
     sanitize_distribution,
     sanitize_findings,
@@ -27,7 +27,7 @@ from node_triage.privacy import (
     sanitize_incident_information,
     sanitize_ticket_reference,
 )
-from node_triage.rules import analyze
+from vps_doctor.rules import analyze
 
 CHECK_COVERAGE = (
     (
@@ -259,7 +259,7 @@ def build_report(
 
 def render_markdown(report: DiagnosticReport) -> str:
     lines = [
-        "# Node Triage support report",
+        "# VPS Doctor support report",
         "",
         "> Independently developed and unofficial. Review this report before sharing.",
         "",

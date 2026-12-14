@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.runner import CommandResult, CommandRunner, find_executable, safe_systemd_unit
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.runner import CommandResult, CommandRunner, find_executable, safe_systemd_unit
 
 SERVICE_DEFINITIONS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "nginx": (("nginx.service",), ("nginx",)),

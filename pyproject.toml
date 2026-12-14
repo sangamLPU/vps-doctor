@@ -3,13 +3,13 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "node-triage"
+name = "vps-doctor"
 version = "0.3.0"
 description = "Offline-first Linux diagnostics and privacy-conscious support reports for VPS customers."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Node Triage contributors" }]
+authors = [{ name = "VPS Doctor contributors" }]
 keywords = ["linux", "diagnostics", "vps", "support", "privacy"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -39,10 +39,10 @@ dev = [
 ]
 
 [project.scripts]
-node-triage = "node_triage.cli:app"
+vps-doctor = "vps_doctor.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/node_triage"]
+packages = ["src/vps_doctor"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -60,7 +60,7 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["node_triage"]
+packages = ["vps_doctor"]
 mypy_path = "src"
 plugins = ["pydantic.mypy"]
 warn_unused_ignores = true

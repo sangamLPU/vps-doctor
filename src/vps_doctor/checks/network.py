@@ -11,8 +11,8 @@ from threading import Thread
 
 import psutil
 
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.runner import safe_hostname
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.runner import safe_hostname
 
 
 def _has_default_route() -> bool | None:
@@ -171,7 +171,7 @@ def collect_network(
             except (OSError, UnicodeError):
                 lookup_result.put(0)
 
-        resolver_thread = Thread(target=lookup, name="node-triage-dns-check", daemon=True)
+        resolver_thread = Thread(target=lookup, name="vps-doctor-dns-check", daemon=True)
         resolver_thread.start()
         resolver_thread.join(timeout=3.0)
         if resolver_thread.is_alive():
@@ -200,7 +200,7 @@ def collect_network(
             except OSError:
                 connect_result.put(False)
 
-        connect_thread = Thread(target=connect_once, name="node-triage-tcp-check", daemon=True)
+        connect_thread = Thread(target=connect_once, name="vps-doctor-tcp-check", daemon=True)
         connect_thread.start()
         connect_thread.join(timeout=2.0)
         if connect_thread.is_alive():

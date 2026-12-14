@@ -28,7 +28,7 @@ On a disposable Linux system, run:
 python examples/troubleshoot_demos.py website-unavailable --live-local
 ```
 
-This starts a temporary unprivileged HTTP service bound only to `127.0.0.1` on an operating-system-assigned port. The service deliberately returns HTTP 503 to one `HEAD /` request. Node Triage also performs its read-only selected-unit, listener, storage, resource and bounded-journal checks. The script shuts down the temporary service in a `finally` block. It does not change systemd configuration or contact an external host. Its report combines the live loopback observation with current host context, so use it only on a disposable Linux environment, review the report, and do not run this demo on a production host.
+This starts a temporary unprivileged HTTP service bound only to `127.0.0.1` on an operating-system-assigned port. The service deliberately returns HTTP 503 to one `HEAD /` request. VPS Doctor also performs its read-only selected-unit, listener, storage, resource and bounded-journal checks. The script shuts down the temporary service in a `finally` block. It does not change systemd configuration or contact an external host. Its report combines the live loopback observation with current host context, so use it only on a disposable Linux environment, review the report, and do not run this demo on a production host.
 
 The live demo is covered by a Linux integration test that starts a local service and verifies the HTTP status. The CI workflow defines jobs for this test on Ubuntu 24.04, Debian 12, and Debian 13.
 

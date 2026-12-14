@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from node_triage.config import Thresholds
-from node_triage.models import (
+from vps_doctor.config import Thresholds
+from vps_doctor.models import (
     DiagnosticCheck,
     Finding,
     Severity,

@@ -69,10 +69,10 @@ config.local.toml
 # Locally generated diagnostic reports (keep the checked-in simulated example)
 support-report*.json
 support-report*.md
-node-triage-report*.json
-node-triage-report*.md
-node-triage-review*.json
-node-triage-review*.md
+vps-doctor-report*.json
+vps-doctor-report*.md
+vps-doctor-review*.json
+vps-doctor-review*.md
 diagnostic-report*.json
 diagnostic-report*.md
 report*.json

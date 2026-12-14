@@ -5,8 +5,8 @@ from __future__ import annotations
 import socket
 import sys
 
-from node_triage.checks.network import collect_listeners
-from node_triage.models import CheckStatus, DiagnosticCheck
+from vps_doctor.checks.network import collect_listeners
+from vps_doctor.models import CheckStatus, DiagnosticCheck
 
 
 def _loopback_reachable(port: int, timeout: float = 0.5) -> bool:

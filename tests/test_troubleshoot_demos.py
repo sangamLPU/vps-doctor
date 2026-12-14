@@ -5,8 +5,8 @@ import sys
 import pytest
 
 from examples.troubleshoot_demos import build_fixture_report, run_live_website_demo
-from node_triage.models import CheckStatus, TroubleshootObservation, TroubleshootScenario
-from node_triage.troubleshoot import render_troubleshoot_markdown
+from vps_doctor.models import CheckStatus, TroubleshootObservation, TroubleshootScenario
+from vps_doctor.troubleshoot import render_troubleshoot_markdown
 
 
 @pytest.mark.parametrize("scenario", list(TroubleshootScenario))

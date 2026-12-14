@@ -7,10 +7,10 @@ import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from node_triage.incident_analysis import analyze_incident
-from node_triage.models import CheckStatus, DiagnosticCheck, DiagnosticReport
-from node_triage.reports import build_report, render_markdown
-from node_triage.runner import CommandResult
+from vps_doctor.incident_analysis import analyze_incident
+from vps_doctor.models import CheckStatus, DiagnosticCheck, DiagnosticReport
+from vps_doctor.reports import build_report, render_markdown
+from vps_doctor.runner import CommandResult
 
 DEMO_END = datetime(2026, 10, 11, 12, 0, tzinfo=UTC)
 

@@ -1,6 +1,6 @@
 > DEMONSTRATION ONLY — synthetic fixture with fictional customer and server data.
 
-# Node Triage incident handoff
+# VPS Doctor incident handoff
 
 > Independent and unofficial. Diagnostic evidence is not a root-cause or provider-responsibility decision.
 > Review and redact this report before sharing it.

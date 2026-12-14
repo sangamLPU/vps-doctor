@@ -1,4 +1,4 @@
-"""Typer command-line interface for Node Triage."""
+"""Typer command-line interface for VPS Doctor."""
 
 from __future__ import annotations
 
@@ -13,16 +13,16 @@ from rich import box
 from rich.console import Console
 from rich.table import Table
 
-from node_triage import __version__
-from node_triage.checks.network import collect_listeners, collect_network
-from node_triage.checks.security import collect_security
-from node_triage.checks.services import SERVICE_DEFINITIONS, collect_services
-from node_triage.checks.storage import collect_storage
-from node_triage.checks.system import collect_system
-from node_triage.checks.web import collect_web
-from node_triage.config import load_thresholds
-from node_triage.incident_analysis import analyze_incident, parse_time_window
-from node_triage.models import (
+from vps_doctor import __version__
+from vps_doctor.checks.network import collect_listeners, collect_network
+from vps_doctor.checks.security import collect_security
+from vps_doctor.checks.services import SERVICE_DEFINITIONS, collect_services
+from vps_doctor.checks.storage import collect_storage
+from vps_doctor.checks.system import collect_system
+from vps_doctor.checks.web import collect_web
+from vps_doctor.config import load_thresholds
+from vps_doctor.incident_analysis import analyze_incident, parse_time_window
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     DiagnosticReport,
@@ -31,17 +31,17 @@ from node_triage.models import (
     TroubleshootReport,
     TroubleshootScenario,
 )
-from node_triage.reports import build_report, render_markdown, write_exclusive
-from node_triage.rules import rule_catalog
-from node_triage.runner import safe_hostname, safe_systemd_unit
-from node_triage.troubleshoot import (
+from vps_doctor.reports import build_report, render_markdown, write_exclusive
+from vps_doctor.rules import rule_catalog
+from vps_doctor.runner import safe_hostname, safe_systemd_unit
+from vps_doctor.troubleshoot import (
     build_troubleshoot_report,
     discover_relevant_services,
     render_troubleshoot_markdown,
 )
 
 app = typer.Typer(
-    name="node-triage",
+    name="vps-doctor",
     help="Read-only Linux diagnostics and local support report generation.",
     no_args_is_help=True,
     add_completion=False,
@@ -231,7 +231,7 @@ def _prompt_unit(
         "For example, nginx, apache2, or myapp.service."
     )
     typer.echo(
-        "A service is a background program. Its service name lets Node Triage check "
+        "A service is a background program. Its service name lets VPS Doctor check "
         "that program's state and recent events."
     )
     detected, complete = discover_relevant_services(scenario)
@@ -295,7 +295,7 @@ def _prompt_unit(
         raise typer.Abort() from None
     if choice in {"", "3"}:
         typer.echo(
-            "No service selected. Node Triage will run only checks that do not need a "
+            "No service selected. VPS Doctor will run only checks that do not need a "
             "service name; it cannot assess the affected application's service state, "
             "logs or configuration."
         )
@@ -400,9 +400,7 @@ def _print_report_findings(ctx: typer.Context, report: DiagnosticReport) -> None
             "No findings matched the available rules. This does not prove the system is healthy or secure."
         )
     if report.profile == "hosting":
-        console.print(
-            "Hosting support scope depends on your service agreement."
-        )
+        console.print("Hosting support scope depends on your service agreement.")
         console.print(
             "Review the report before sharing it through your provider's support channel."
         )
@@ -991,5 +989,5 @@ def report(
 
 @app.command()
 def version() -> None:
-    """Show the installed Node Triage version."""
-    typer.echo(f"Node Triage {__version__} (independent, unofficial contribution)")
+    """Show the installed VPS Doctor version."""
+    typer.echo(f"VPS Doctor {__version__} (independent, unofficial contribution)")

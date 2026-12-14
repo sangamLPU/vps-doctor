@@ -1,10 +1,10 @@
-# Node Triage support report
+# VPS Doctor support report
 
 > Independently developed and unofficial. Review this report before sharing.
 
 ## Report header
 
-- Product: Node Triage 0.3.0
+- Product: VPS Doctor 0.3.0
 - Report schema: 2.0
 - Scan timestamp (UTC): 2026-10-11T12:00:00+00:00
 - Distribution: Ubuntu 24.04 synthetic

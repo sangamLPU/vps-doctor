@@ -10,8 +10,8 @@ from pathlib import Path
 
 import psutil
 
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.platform import linux_distribution, linux_distribution_supported
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.platform import linux_distribution, linux_distribution_supported
 
 
 def _pressure_avg10(resource: str) -> float | None:

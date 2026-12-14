@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for considering a contribution to Node Triage, an independent Linux diagnostics project.
+Thanks for considering a contribution to VPS Doctor, an independent Linux diagnostics project.
 
 ## Development setup
 
@@ -11,7 +11,7 @@ python -m pip install '.[dev]'
 python -m pytest
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy src/node_triage
+python -m mypy src/vps_doctor
 ```
 
 ## Contribution expectations

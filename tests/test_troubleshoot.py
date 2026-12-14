@@ -7,10 +7,10 @@ import pytest
 import typer
 from typer.testing import CliRunner
 
-import node_triage.cli as cli_module
-import node_triage.troubleshoot as troubleshoot_module
-from node_triage.cli import app
-from node_triage.models import (
+import vps_doctor.cli as cli_module
+import vps_doctor.troubleshoot as troubleshoot_module
+from vps_doctor.cli import app
+from vps_doctor.models import (
     CheckStatus,
     DiagnosticCheck,
     IncidentAnalysis,
@@ -19,9 +19,9 @@ from node_triage.models import (
     TroubleshootReport,
     TroubleshootScenario,
 )
-from node_triage.privacy import sanitize_checks
-from node_triage.runner import CommandResult
-from node_triage.troubleshoot import (
+from vps_doctor.privacy import sanitize_checks
+from vps_doctor.runner import CommandResult
+from vps_doctor.troubleshoot import (
     build_troubleshoot_report,
     collect_common_web_services,
     collect_loopback_http_head,

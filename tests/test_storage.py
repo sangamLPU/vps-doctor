@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from node_triage.checks import storage as storage_module
-from node_triage.config import Thresholds
-from node_triage.models import CheckStatus, DiagnosticCheck
-from node_triage.reports import build_report
-from node_triage.rules import analyze
+from vps_doctor.checks import storage as storage_module
+from vps_doctor.config import Thresholds
+from vps_doctor.models import CheckStatus, DiagnosticCheck
+from vps_doctor.reports import build_report
+from vps_doctor.rules import analyze
 
 
 def _partition(mountpoint: str, fstype: str = "ext4") -> SimpleNamespace:

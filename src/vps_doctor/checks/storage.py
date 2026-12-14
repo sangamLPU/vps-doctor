@@ -9,7 +9,7 @@ from typing import Any
 
 import psutil
 
-from node_triage.models import CheckStatus, DiagnosticCheck
+from vps_doctor.models import CheckStatus, DiagnosticCheck
 
 MAX_MOUNTS = 16
 SUPPORTED_FILESYSTEMS = {
